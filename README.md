@@ -1,0 +1,105 @@
+# Living Pixel Worlds
+
+I build browser games, pixel-art galleries, manga artbooks, interactive pixel labs, and visual engineering handbooks on [jonathangu.com](https://www.jonathangu.com/) (also mirrored on [Fly.io](https://jonathangu-site.fly.dev/)). Everything runs on static HTML, CSS, ES modules, Canvas 2D, and WebGL2 — no bundler, no external CDNs, no accounts, and no paywalls.
+
+This repository is the public list of everything you can play, browse, inspect, and borrow.
+
+## Contents
+
+- [Playable browser games](#playable-browser-games) — full details & Boss Vault links in [GAMES.md](GAMES.md)
+- [Art galleries, sprite forge & manga](#art-galleries-sprite-forge--manga) — full exhibit guide in [ART_AND_GALLERIES.md](ART_AND_GALLERIES.md)
+- [Interactive pixel labs & handbooks](#interactive-pixel-labs--handbooks) — live canvas demos you can drag and tweak in the browser
+- [Visual & game-engine craft](#visual--game-engine-craft) — concrete rendering, animation, and audio notes in [CRAFT.md](CRAFT.md)
+- [Open-source pixel art & game-dev resources](#open-source-pixel-art--game-dev-resources) — curated repos, talks, editors, and palette lists in [RESOURCES.md](RESOURCES.md)
+
+---
+
+## Playable browser games
+
+| Project | What it is | Play & links |
+| --- | --- | --- |
+| **Last Star** | Pixel-art action RPG across 6 lands with 5 playable heroes, 5 Guardians (30 field moves), 12 full-res animated bosses, 6 Pack Boss Captains, 8 breakable boss part trophies, widescreen cutscenes, Movie Mode, 2-Player Co-op with 10 Tag-Team Finishers, Daily Runs, Boss Rush, and an interactive 12-Boss Vault. | [Play Last Star](https://www.jonathangu.com/last-star/) · [12-Boss Vault](https://www.jonathangu.com/last-star/?vault=open) · [Daily Run](https://www.jonathangu.com/last-star/?daily) · [Boss Rush](https://www.jonathangu.com/last-star/?rush=1) |
+| **Jade Gold Valley** | Living 16-bit mountain tea town strategy game across 3 panorama wings, 4 seasons, and 5 weather states. Build 12 structures on terraced hillside plots, trigger 10 spatial adjacency synergies, and watch autonomous Pickers, Artisans, Servers, and ferry travelers run your valley. | [Play Jade Gold Valley](https://www.jonathangu.com/jade-gold-tea/) |
+| **Star Weave** | Cozy Star-Gecko spatial puzzle game across 6 lands with 180 campaign levels, 8 jewel colors, 10 elemental combos plus 3 jewel synergies, 5 earnable helpers, Daily Classic and Daily Hard puzzles, Endless mode, and spoiler-free emoji share receipts. | [Play Star Weave](https://www.jonathangu.com/star-weave/) |
+| **Priced In** | Trivia and probability-betting party game. Everyone guesses a number, the guesses become a live odds board, and you bet on whoever you think is closest without going over. | [Play Priced In](https://www.jonathangu.com/pricedin/) |
+| **PongApp** | Four-wall multiplayer Pong with AI opponents, skills, and power-ups. | [Play PongApp](https://www.jonathangu.com/pongapp/) · [Source](https://github.com/jonathangu/pongapp) |
+| **Living Homepage Lookout** | Continuous 360-degree indexed panorama with a playable 12-boss sparring meadow (including Guardian calls and breakable boss parts), embedded Jade Gold Valley, and a 5-tab zero-JS Pixel Forge Pavilion right on the front page. | [Visit jonathangu.com](https://www.jonathangu.com/) · [Pixel Forge Pavilion](https://www.jonathangu.com/#pixel-forge-drawer) |
+
+### Jump straight into any of the 12 Last Star bosses
+
+Every Summit Boss and Mid-Boss has a direct Boss Vault link. You can also append `&guardian=lion|phoenix|whale|titan|drake`, `&preset=starlight|inferno|froststorm|thunderclap`, or `&hard=1` to any URL below.
+
+| Act | Land | Summit Boss | Mid-Boss |
+| --- | --- | --- | --- |
+| Act I | Sunlit Bay | [The Crab King](https://www.jonathangu.com/last-star/?vault=crabking) | [Captain Reefback](https://www.jonathangu.com/last-star/?vault=reefback) |
+| Act II | Lantern Marsh | [The Kraken](https://www.jonathangu.com/last-star/?vault=kraken) | [Mire Toad King](https://www.jonathangu.com/last-star/?vault=toadking) |
+| Act III | Ember Canyon | [Rock Colossus](https://www.jonathangu.com/last-star/?vault=colossus) | [Scorchwing](https://www.jonathangu.com/last-star/?vault=scorchwing) |
+| Act IV | Frost Moon | [The Jackal](https://www.jonathangu.com/last-star/?vault=jackal) | [Glacier Wyrm](https://www.jonathangu.com/last-star/?vault=wyrm) |
+| Act V | The Dark Citadel | [The Dark Lord](https://www.jonathangu.com/last-star/?vault=lord) | [Iron Forge](https://www.jonathangu.com/last-star/?vault=forge) |
+| Act VI | The True Darkness | [The Eclipse](https://www.jonathangu.com/last-star/?vault=eclipse) | [Star Devourer](https://www.jonathangu.com/last-star/?vault=star_devourer) |
+
+See [GAMES.md](GAMES.md) for all modes, Guardians, duo combos, Jade Gold Valley synergies, and Star Weave mechanics.
+
+---
+
+## Art galleries, sprite forge & manga
+
+All galleries work with zero JavaScript required (CSS radio filters and native full-size links).
+
+- **[Last Star Pixel Forge & Top 50 Art Gallery](https://www.jonathangu.com/last-star/gallery/)**
+  - [From Plate to Pixel: The 5 Guardians](https://www.jonathangu.com/last-star/gallery/#plate-to-pixel) — Star Lion, Fire Phoenix, Ice Whale, Earth Titan, and Storm Drake alongside their sprite sheets.
+  - [Pixel Forge V2 Showcase](https://www.jonathangu.com/last-star/gallery/#pixel-forge) — All 12 animated 4-frame 128×128 HD bosses, 8 animated 2-frame signature enemy archetypes, 22 biome monsters, 160 unified Page 7 world/construct/spell/Guardian Art assets (packed in a 132 KB lossless WebP), and 26 voxel-baked 2.5D sprite-stacked monuments.
+  - [6 HD Pack Boss Captains & 8 Breakable Boss Part Trophies](https://www.jonathangu.com/last-star/gallery/#captains-parts) — Animated 92×92 4-frame act captains and the 8 physical trophies that snap off bosses mid-fight.
+  - [Top 50 Curated Artworks](https://www.jonathangu.com/last-star/gallery/#gallery-50) — Filterable by Guardians, Duos, Counters, Samurai, Bosses, and Worlds with full-size lightboxes.
+- **[Last Star Manga Artbook](https://www.jonathangu.com/manga/)** — Top 30 full-page multi-panel manga spreads across all six acts, five heroes, and bosses, each with its place in the story and the prompt that built it.
+- **[Homepage Pixel Forge Pavilion](https://www.jonathangu.com/#pixel-forge-drawer)** — Compact 5-tab interactive sprite pavilion (`Bosses`, `Captains & Parts`, `Guardians`, `World & Spells`, `2.5D Stacks`) with direct links into each Boss Vault fight.
+
+See [ART_AND_GALLERIES.md](ART_AND_GALLERIES.md) for the complete catalog of every exhibit and sprite group.
+
+---
+
+## Interactive pixel labs & handbooks
+
+Two long-form engineering writeups with live interactive canvas exhibits embedded directly in the pages:
+
+- **[Building Living Pixel Worlds on the Open Web](https://www.jonathangu.com/writing/visual-craft-handbook/)** ([raw Markdown](https://www.jonathangu.com/writing/visual-craft-handbook/handbook.md))
+  Nine chapters covering zero-bundler static architecture, 360-degree indexed panoramas, pure-2D wind fields and sprite stacking, offline art pipelines, Mark Ferrari 12 Hz color cycling, procedural gait physics, Last Star's pixel-locked WebGL2 + Canvas 2D engine, companion game design, and machine-enforced guardrails — with five live interactive exhibits:
+  1. [Pure-2D Sprite Stacking + Unified Wind-Field Water Mask](https://www.jonathangu.com/writing/visual-craft-handbook/#fig-world)
+  2. [2146×188 Indexed 360-Degree Vista Ring (127 KB)](https://www.jonathangu.com/writing/visual-craft-handbook/#fig-vista)
+  3. [12 Hz Integer Color Cycling + Procedural Gait Shear](https://www.jonathangu.com/writing/visual-craft-handbook/#fig-motion)
+  4. [Soft-Compressed Firelight vs. Raw Additive Blowout](https://www.jonathangu.com/writing/visual-craft-handbook/#fig-light)
+  5. [Closed-Form Analytical Spring Integrator](https://www.jonathangu.com/writing/visual-craft-handbook/#fig-spring)
+- **[Pure 2D Pixel Worlds, Zero 3D Engine](https://www.jonathangu.com/writing/pure-2d-pixel-worlds/)**
+  How rotating voxel props, wind-driven grass, masked water ripples, and honey-gold Bayer firelight run on plain 2D canvas without a 3D mesh engine — with three live interactive labs:
+  1. [Pure 2D Sprite Stacking Slice Explorer](https://www.jonathangu.com/writing/pure-2d-pixel-worlds/#fig-stack)
+  2. [Unified Wind Field & Strict Water Mask](https://www.jonathangu.com/writing/pure-2d-pixel-worlds/#fig-wind)
+  3. [Soft Firelight Compression & World-Locked Bayer Dither](https://www.jonathangu.com/writing/pure-2d-pixel-worlds/#fig-light)
+
+---
+
+## Visual & game-engine craft
+
+A few of the techniques documented in [CRAFT.md](CRAFT.md):
+
+- **Pixel Forge V2 (deterministic Oklab sprite pipeline):** Sub-pixel grid phase alignment, inner-core 45% median sampling, zero pure black (`#161024` floor), strict binary alpha, and paired emissive glow atlases for selective WebGL2 bloom.
+- **3D dome + Sobel normal-mapped cel lighting:** 3-band hue-shifted sun/moon cel shading with stepped 4-light dynamic spell wrap on 2D pixel sprites.
+- **Foot-anchored GPU squash-and-stretch:** Packed into existing sprite vertex attributes with analytical pixel-art anti-aliasing and automatic disable under `prefers-reduced-motion`.
+- **Bayer 4×4 X-Ray occlusion & 8-FPS stepped water:** Bitwise radial dither cutouts when tall trees or arches pass in front of heroes, paired with quantized 8-FPS water caustics and reflections.
+- **Physical breakable boss parts:** Glowing crests that snap off all 12 bosses into spinning physics trophies, ricochet off arena walls, bowl through adds, and stay scarred on the floor.
+- **Dynamic audio choreography:** Layered PCM foley, procedural WebAudio synths, and a 200 ms `"Silence Before the Drop"` lowpass sweep before lethal boss cataclysms and Guardian arrivals.
+- **Every-visitor baselines:** Keyboard play, screen-reader landmarks, reduced motion, storage-denied fallbacks, Canvas 2D fallback when WebGL2 is unavailable, 44 px touch targets, and zero-JS static galleries.
+
+---
+
+## Open-source pixel art & game-dev resources
+
+[RESOURCES.md](RESOURCES.md) collects the verified open-source repositories, talks, shader references, pixel-art editors, palette libraries, and animation guides that shaped these worlds — including pixel-locked Three.js/WebGL pipelines (`cinderwatch`, `three-flatland`), Mark Ferrari color cycling (`canvascycle`, GDC 2016 talk), pure-2D sprite stacking (`sprite-stack-engine`, `AASpriteStacker`, `Shader-Stacker`), and craft tools (`Aseprite`, `Pixelorama`, `LibreSprite`, `Lospec`, `SLYNYRD Pixelblog`).
+
+---
+
+## Links
+
+- Website: [https://www.jonathangu.com/](https://www.jonathangu.com/)
+- Mirror: [https://jonathangu-site.fly.dev/](https://jonathangu-site.fly.dev/)
+- Writing archive: [https://www.jonathangu.com/writing/](https://www.jonathangu.com/writing/)
+- X: [@jongujongu](https://x.com/jongujongu)
