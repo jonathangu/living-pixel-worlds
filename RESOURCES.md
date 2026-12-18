@@ -40,3 +40,14 @@ Verified open-source repositories, talks, shader utilities, editors, palettes, a
 - **[LibreSprite](https://github.com/libresprite/libresprite)** — Free and open-source GPL pixel-art editor.
 - **[Lospec Palette List](https://lospec.com/)** — Curated limited palettes with hue-shifted highlights and cool shadows for cohesive pixel art.
 - **[SLYNYRD Pixelblog](https://www.slynyrd.com/pixelblog-catalogue)** — Step-by-step pixel-art craft essays (especially #50 on walk cycles and #55 on quadrupeds and animation).
+
+---
+
+## Combat VFX Clarity, 2D Normal Lighting & Shader Craft
+
+- **[Riot Games — League of Legends VFX Clarity](https://nexus.leagueoflegends.com/en-us/2017/10/dev-on-clarity-in-league/)** — Foundational reference on value hierarchy, shape language, and reserved danger silhouettes in fast action combat.
+- **[PixelCoreFX — 2D Normal Maps & Pixel Art Lighting Guide](https://pixelcorefx.com/guides/2d-normal-maps-pixel-art-lighting)** — Practical guide to stepped 2D normal-map shading, directional rim lighting, and cool-shadow / warm-highlight hue shifts.
+- **[Dead Cells — Using a 3D Pipeline for 2D Pixel Animation (Motion Twin)](https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-)** — Baking crisp pixel sprites with matching normal maps for dynamic lighting and punchy combat motion.
+- **[nb3-pixel-scene-craft](https://github.com/cayden970207/nb3-pixel-scene-craft)** & **[nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft)** — Controllable 2:1 isometric pixel scene pipeline with 3D greybox structural locks, 1px unified structural ink, cool-neutral ground albedo, and 2.5D X-ray occluded foliage.
+- **[The Book of Shaders](https://thebookofshaders.com/)** — Interactive foundation for procedural value noise, smoothstep shaping, and GLSL patterns.
+- **[Inigo Quilez — 2D Distance Functions](https://iquilezles.org/articles/distfunctions2d/)** — Signed-distance shapes, smooth blending, soft-knee tonemapping, and analytical filtering.

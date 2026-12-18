@@ -26,8 +26,10 @@ Last Star emits a single sorted display list each frame that renders identically
 - **Foot-anchored GPU squash-and-stretch:** Packs squash factors into existing vertex attributes so jumps, cast windups, slash lunges, and hit recoils preserve volume while staying anchored to the ground — and collapse cleanly to zero under `prefers-reduced-motion`.
 - **Bayer 4×4 X-Ray occlusion:** When tall foreground canopies, arches, or cover walls stand in front of a hero or Guardian, a bitwise Bayer 4×4 radial cutout reveals the silhouette underneath.
 - **Unified 8-FPS stepped water:** Water caustics, sun bands, wave glints, and sprite reflections quantize cleanly to 8 FPS so water feels hand-animated rather than smoothly interpolated.
-- **Pure additive HDR VFX & persistent battle scars:** Curved HDR crescent slash ribbons, towering arrival sky-pillars, crater scars that fade over 6–8 seconds strictly under feet, and expanding footstep splash ripples.
-- **Cross-GPU safety:** Shaders enforce `pow(max(x, 0.0), y)` so iOS Safari never produces `NaN` black pixels on slightly negative inputs.
+- **Dark-backed HDR combat VFX, alpha erosion & Mode 6 inhale rings:** Curved crescent slash ribbons and elemental/Boss threat beams render a `NormalBlending` saturated dark-ink under-sheath before soft-knee clamped `AdditiveBlending` HDR cores (`1.75–2.08`), dissolving through procedural value noise instead of uniform ghost fades; Boss telegraphs and Guardian arrivals pull energy inward (`r: 0.94 → 0.14`) before snapping out, with persistent crater scars under feet and expanding splash ripples.
+- **Post-sprite foreground spark & threat-core pass:** A lightweight instanced pass renders 4-point specular contact cross-stars, dark-ringed crimson/magenta enemy bullet cores, and golden parry glints strictly *after* actor sprites onto the final low-res target while keeping hero silhouettes unobstructed.
+- **World-anchored shockwaves, terrain-only stage dim & directional hit-kick:** Screen ripples radiate from projected strike UVs, Super-Flashes cool and dim *only* the terrain before sprites render (zero strobe flicker), and heavy strikes kick the camera along the hit vector.
+- **Cross-GPU & finite-light safety:** Shaders enforce `pow(max(x, 0.0), y)` so iOS Safari never produces `NaN` black pixels, and dynamic lights/beams guard coordinates with `Number.isFinite`.
 
 ## 4. Pure-2D Living Worlds (Zero 3D Engine)
 

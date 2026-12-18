@@ -131,9 +131,22 @@ No transparency sorting bugs, no extra render target, and the hero's silhouette 
 ### 3.4 Quantize water shaders to 8 FPS
 Smooth 60 FPS scrolling caustics clash with hand-animated pixel art. Snap water time to `tStep = floor(uTime * 8.0) / 8.0` for caustics, sun glints, wave ripples, and mirrored sprite reflections (clipped strictly to the heightmap water mask `waterG > 0.258`).
 
-### 3.5 Always guard `pow()` for Apple GPUs and calibrate bloom albedo
+### 3.5 Always guard `pow()` for Apple GPUs & finite-check every point light
 - On iOS Safari, GLSL `pow(x, y)` with even `-1e-6` produces `NaN` black pixels. Enforce `pow(max(x, 0.0), y)` in lint across every shader.
 - Keep opaque pixel albedo `<= 0.72` RGB, set bloom threshold above `1.28`, put a dark-ink under-slice (`#0d1526`) beneath floating voxel craft, and separate opaque (`depthWrite: true`) from translucent shadow/rotor (`depthWrite: false`) passes.
+- **Guard every dynamic point light and beam endpoint with `Number.isFinite`:** A single `NaN` coordinate in a WebGL2 light array poisons `dist2 = NaN` across the atmospheric pass and turns the entire terrain and every lit sprite pitch black.
+
+### 3.6 Dark-Backing Contrast Sandwich, Alpha Erosion & Mode 6 Inhale Rings
+Pure additive beams and spells turn into blown-out white soup the moment 3+ effects overlap, and linear alpha fades look like cheap transparent stickers. See [`examples/shaders/combat-vfx/`](examples/shaders/combat-vfx/):
+- **Dark-Backing Sandwich:** Draw a `NormalBlending` saturated dark-ink under-sheath (`uInkPass = 1.0`, slightly wider) sharing the exact same instanced geometry right before the `AdditiveBlending` HDR core (`1.75–2.08`), then compress RGB with `softKnee(c) = c / (1.0 + max(0.0, l - 1.35) * 0.24)`. Overlapping Guardian and Family beams stay jewel-toned instead of washing white.
+- **Noise Alpha Erosion:** Dissolve trailing smears, beams, and novas through a scrolling value-noise mask (`smoothstep(erodeThresh, erodeThresh + 0.22, noise)`) so energy breaks into sharp embers and wisps.
+- **Mode 6 Inhale Contraction:** Pull anticipation energy *inward* (`r: 0.94 → 0.14`) with converging radial speed spokes on Boss telegraphs, Boss windups, and Guardian arrivals so players read the exact timing beat before release.
+
+### 3.7 Foreground Contact-Spark Pass, Reserved Threat Grammar & Terrain-Only Stage Dim
+In HD-2D pipelines where sprites render after world post-processing, contact hits can look flat and enemy bullets can vanish against bright snow. See [`examples/shaders/combat-vfx/foreground-contact-sparks.glsl`](examples/shaders/combat-vfx/foreground-contact-sparks.glsl) and [`examples/shaders/combat-vfx/stage-dim-shockwave.glsl`](examples/shaders/combat-vfx/stage-dim-shockwave.glsl):
+- **Post-Sprite Foreground Pass (`depthTest: false`):** Render 4-point specular contact cross-stars (`kind 0`), dark-ringed crimson/magenta threat bullet diamond cores + velocity wakes (`kind 1`), and razor golden-white parry glints (`kind 2`) strictly *after* sprites without ever covering hero silhouettes.
+- **Reserved Crimson/Magenta Threat Grammar:** Never share enemy threat colors with friendly hero spells. Dark contrast rings pop over bright snow; incandescent white-crimson cores pop over dark void arenas.
+- **Terrain-Only Stage Dim & World-Anchored Shockwaves:** Cool and dim *only* the terrain composite pass before sprites render (making heroes, Guardians, and Boss supers pop with zero strobe flicker), and project strike `(x, z)` coordinates into screen UV so shockwave ripples radiate from the actual point of impact.
 
 ---
 
@@ -230,6 +243,9 @@ Prose guidelines drift; executable lint and test rules hold forever:
 | --- | --- | --- |
 | **Neon speckled voxels on hovering ship** | Interleaved `vec4` pos + `vec3` color in `InstancedInterleavedBuffer` scrambled RGB floats | Bind separate `THREE.InstancedBufferAttribute` buffers |
 | **Glowing white blob sprites & pools** | Pixel albedo `> 0.85` + double-mixed foam crossed bloom threshold `1.28` | Keep albedo `<= 0.72` RGB, dark-ink under-slice (`#0d1526`), `depthWrite: true` on opaque slices |
+| **Additive white-out during Guardian Unison** | 10+ overlapping `AdditiveBlending` beams/rings clipped RGB past `(1, 1, 1)` into featureless white soup | Dark-Backing Contrast Sandwich (`NormalBlending` ink pass under `AdditiveBlending`), clamped HDR (`1.75–2.08`), and GLSL `softKnee()` |
+| **Entire terrain & lit sprites turned pitch black** | One `NaN` coordinate in `frame.lights` poisoned `post.lightPos` and `sprites.lights` across all lit pixels | Guard `light()` and beam/sweep endpoints with `Number.isFinite` before GPU upload |
+| **Enemy shots lost against bright Act IV snow** | Friendly and enemy spells shared hues and lacked dark edge separation over white snow | Dedicated post-sprite foreground pass (`vfx-front.js`) drawing dark contrast rings + crimson/magenta white-hot diamond cores |
 | **Black pixels on iPhone Safari** | GLSL `pow(x, y)` on slightly negative `x` after grading | Lint rule banning `pow(` without `max(` or `abs(` |
 | **Row-doubling stripes during squash** | Nearest-neighbor sampling under non-integer `sy` scale | Analytical 2×2 premultiplied-alpha area filter during squash/stretch |
 | **Cardboard-sliding quadruped walk** | 8-frame walk had `0 px` head bob and human ankle hinge (`0.36`) | Raised-cosine arc + higher bounce (`0.145–0.21`) + lower paw hinge (`stiff = 0.24`) |
