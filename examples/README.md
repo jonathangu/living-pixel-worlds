@@ -1,0 +1,11 @@
+# Runnable Examples
+
+Every file in `examples/` is standalone, zero-bundler, and safe to copy directly into your own projects. See [`TIPS_AND_TRICKS.md`](../TIPS_AND_TRICKS.md) for the full explanations behind each recipe.
+
+| Example | What it demonstrates | How to run |
+| --- | --- | --- |
+| [`pure-2d-living-world/index.html`](pure-2d-living-world/index.html) | Single-file `384×216` Canvas 2D demo combining 16-slice 2.5D voxel sprite stacking (with live `1.00×` → `2.15×` slice-gap slider), unified wind field + strict water mask, soft-compressed honey-gold firelight + world-locked 4×4 Bayer dither, 12 Hz color cycling, and closed-form spring bounce. | Open directly in any browser (or run `python3 -m http.server` and visit `/examples/pure-2d-living-world/`). |
+| [`pixel-forge/pixel_forge_minimal.py`](pixel-forge/pixel_forge_minimal.py) | Standalone Pillow-only Pixel Forge V2 pipeline: sub-pixel grid phase lock, inner-45% median extraction, `#FF00FF` border flood-fill + despill, Oklab 32-bit hue-shifted palette quantization (`#161024` ink floor), orphan/speckle purge, selective emissive mask extraction, and automated anti-slop craft audit. | `python3 examples/pixel-forge/pixel_forge_minimal.py --self-test` |
+| [`math/game_feel_kit.mjs`](math/game_feel_kit.mjs) | Pure ES Module (Node 22 + browser) with `softLight`, `worldBayer`, `depthKey`, Mark Ferrari `cycleIndex`, closed-form damped springs (`SPRING` presets + `springStep`), `glintStrength`, biped/quadruped `strideArc`, and `geometricMedoid`. | `node examples/math/game_feel_kit.mjs` |
+| [`shaders/pixel_art_tricks.glsl`](shaders/pixel_art_tricks.glsl) | Copy-paste WebGL2 GLSL ES 3.00 recipes: iOS-safe `safePow`, bitwise `bayer4` + radial X-Ray foreground occlusion, foot-anchored volume-preserving squash-and-stretch + analytical 2×2 pixel-art AA, synthesized 3D dome + Sobel cel lighting, 8-FPS stepped water glints, and ACES tone map. | Copy functions into your WebGL2 fragment shader. |
+| [`audio/silence_before_the_drop.mjs`](audio/silence_before_the_drop.mjs) | Standalone WebAudio choreography helper implementing `"Silence Before the Drop"` (200 ms lowpass sweep to 520 Hz + gain duck → 68 to 23 Hz sub-bass boom), voice cap, per-key rate throttling, and safe haptic pulses. | Import `createDynamicAudio` in any browser ES module. |

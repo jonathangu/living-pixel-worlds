@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pure-2D Living Pixel World · Standalone Demo</title>
+  <style>
+    :root {
+      --bg: #12151f;
+      --panel: #1a2030;
+      --border: #2c3750;
+      --ink: #eef2fa;
+      --muted: #a6b4cf;
+      --gold: #f7be38;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    main {
+      width: min(960px, 100%);
+      display: grid;
+      gap: 14px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      letter-spacing: -0.01em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .stage-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d1522;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    label.slider {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+    input[type="range"] { accent-color: var(--gold); }
+    button {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #242d42;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: #352b18;
+      color: #ffe89e;
+    }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .readout {
+      margin-left: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pure-2D Living Pixel World (384×216, Zero 3D Engine)</h1>
+      <p>Move your pointer across the meadow and stream to stir the unified wind field, click anywhere for a shockwave + lantern flare, or drag <strong>Slice gap</strong> to pull the 2.5D voxel shrine apart into flat 2D layers.</p>
+    </header>
+
+    <div class="stage-wrap">
+      <canvas id="world" width="384" height="216" aria-label="Interactive pure-2D pixel meadow, stream, and rotating sprite-stacked lantern shrine"></canvas>
+    </div>
+
+    <div class="controls" role="region" aria-label="Scene controls">
+      <label class="slider">
+        <span>Slice gap</span>
+        <input id="gap" type="range" min="1.0" max="2.15" step="0.05" value="1.0">
+        <span id="gap-val">1.00×</span>
+      </label>
+      <label class="slider">
+        <span>Light</span>
+        <input id="light" type="range" min="0.4" max="3.2" step="0.1" value="1.6">
+        <span id="light-val">1.6</span>
+      </label>
+      <button id="mode-btn" type="button" aria-pressed="true">Soft Firelight + Bayer</button>
+      <button id="blast-btn" type="button">Pulse Blast</button>
+      <span class="readout" id="status" aria-live="polite">384×216 · 1,280 strands · 16 slices</span>
+    </div>
+  </main>
+
+  <script type="module">
+    const W = 384, H = 216;
+    const canvas = document.getElementById('world');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    const gapInput = document.getElementById('gap');
+    const gapVal = document.getElementById('gap-val');
+    const lightInput = document.getElementById('light');
+    const lightVal = document.getElementById('light-val');
+    const modeBtn = document.getElementById('mode-btn');
+    const blastBtn = document.getElementById('blast-btn');
+    const statusEl = document.getElementById('status');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let softMode = true;
+    let sliceGap = 1.0;
+    let lightGain = 1.6;
+
+    // 4x4 world-locked Bayer matrix
+    const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const worldBayer = (wx, wy) => (BAYER4[(((wy | 0) & 3) << 2) | ((wx | 0) & 3)] + 0.5) / 16;
+    const softLight = m => (m <= 0 ? 0 : m / (1 + 0.68 * m));
+
+    // Deterministic integer hash
+    function hash01(n) {
+      let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b) >>> 0;
+      x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35) >>> 0;
+      return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+    }
+
+    // Strict shoreline predicate shared by grass placement AND water ripples
+    function streamCenterY(x) {
+      return 146 + Math.sin(x * 0.022) * 14 + Math.cos(x * 0.011 + 0.7) * 8;
+    }
+    function inWater(x, y) {
+      const cy = streamCenterY(x);
+      return Math.abs(y - cy) < 19;
+    }
+
+    // Build 1,280 fixed-root grass blades strictly outside water, clustered on 4x4 px grid
+    const grass = [];
+    for (let i = 0; i < 1650; i++) {
+      const gx = 6 + Math.floor(hash01(i * 13 + 7) * (W - 12));
+      const gy = 66 + Math.floor(hash01(i * 29 + 19) * (H - 72));
+      if (inWater(gx, gy) || inWater(gx, gy - 2) || inWater(gx, gy + 2)) continue;
+      // Leave a stone clearing around the shrine at (192, 102)
+      if (Math.hypot(gx - 192, (gy - 102) * 1.4) < 26) continue;
+      const cx = gx >> 2, cy = gy >> 2;
+      const cluster = hash01(cx * 97 + cy * 389);
+      const h = 4 + Math.floor(hash01(i * 53 + 3) * 4);
+      grass.push({ x: gx, y: gy, h, cluster });
+      if (grass.length >= 1280) break;
+    }
+
+    // Unified zero-allocation vector wind field
+    const WIND = { vx: 0, vy: 0, inner: 0, crest: 0 };
+    function sampleWindInto(out, x, y, t, eyes, blasts) {
+      const phase = x * 0.036 + y * 0.022 - t * 2.15;
+      const gust = Math.sin(phase) * 0.62 + Math.sin(phase * 0.48 + 1.3) * 0.38;
+      let vx = 0.7 + gust * 0.75;
+      let vy = Math.cos(phase * 0.7 + x * 0.015) * 0.2;
+      let inner = 0, crest = 0;
+
+      for (let i = 0; i < eyes.length; i++) {
+        const e = eyes[i];
+        const rOuter = e.r;
+        const rMax = rOuter * 1.45;
+        const dx = x - e.x;
+        if (dx > rMax || dx < -rMax) continue;
+        const dy = (y - e.y) * 1.45;
+        if (dy > rMax || dy < -rMax) continue;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > rMax * rMax) continue;
+        const d = Math.sqrt(d2);
+        const u = d / rOuter;
+        const inv = d > 0.5 ? 1 / d : 0;
+        const nx = inv ? dx * inv : 1, ny = inv ? dy * inv : 0;
+        if (u < 0.52) {
+          const f = (1 - u / 0.52) * e.strength;
+          if (f > inner) inner = f;
+          vx += (nx * 1.6 - ny * e.spin * 1.1) * f;
+          vy += (ny * 1.1 + nx * e.spin * 0.7) * f;
+        } else if (u < 1.35) {
+          const f = Math.sin(((u - 0.52) / 0.83) * Math.PI) * e.strength;
+          if (f > crest) crest = f;
+          vx += (nx * 2.3 - ny * e.spin * 0.85) * f;
+          vy += (ny * 1.2 + nx * e.spin * 0.45) * f;
+        }
+      }
+      for (let i = 0; i < blasts.length; i++) {
+        const b = blasts[i];
+        const dx = x - b.x, dy = (y - b.y) * 1.35;
+        const d = Math.hypot(dx, dy);
+        const band = Math.abs(d - b.r);
+        if (band < 20 && d > 0.5) {
+          const f = (1 - band / 20) * b.strength;
+          vx += (dx / d) * f * 3.2;
+          vy += (dy / d) * f * 1.5;
+          if (f > crest) crest = f;
+        }
+      }
+      out.vx = vx; out.vy = vy; out.inner = inner; out.crest = crest;
+    }
+
+    // 16-slice 19x19 pure-2D voxel Lantern Shrine model (materials: 1=stone, 2=gold, 3=lantern glow, 4=crimson roof)
+    const S_N = 19, S_LAYERS = 16;
+    const slices = Array.from({ length: S_LAYERS }, () => new Uint8Array(S_N * S_N));
+    const putVox = (z, x, y, m) => {
+      if (z >= 0 && z < S_LAYERS && x >= 0 && x < S_N && y >= 0 && y < S_N) slices[z][y * S_N + x] = m;
+    };
+    const mid = (S_N - 1) / 2;
+    for (let z = 0; z < S_LAYERS; z++) {
+      for (let y = 0; y < S_N; y++) {
+        for (let x = 0; x < S_N; x++) {
+          const ax = Math.abs(x - mid), ay = Math.abs(y - mid);
+          const r = Math.max(ax, ay);
+          if (z < 2 && r <= 6) putVox(z, x, y, 1);                      // stone plinth
+          else if (z >= 2 && z < 5 && r <= 3) putVox(z, x, y, 1);       // stone pedestal
+          else if (z >= 5 && z < 10) {                                  // glowing lantern chamber + corner posts
+            if (ax === 4 && ay === 4) putVox(z, x, y, 2);
+            else if (r <= 3) putVox(z, x, y, 3);
+          } else if (z >= 10 && z < 14) {                               // tiered crimson pagoda roof
+            const rr = 8 - (z - 10) * 1.7;
+            if (r <= rr) putVox(z, x, y, z === 10 && r > rr - 1.1 ? 2 : 4);
+          } else if (z >= 14 && r <= 1.2) putVox(z, x, y, 2);           // golden finial
+        }
+      }
+    }
+
+    const MAT_RAMPS = {
+      1: ['#242c42', '#4a5772', '#7d8faa', '#b8c8df'], // cool slate stone
+      2: ['#6e3a10', '#c47b18', '#f7be38', '#fff4b0'], // burnished gold
+      3: ['#e89020', '#ffbe40', '#ffe880', '#fffce0'], // warm lantern glass
+      4: ['#4f131f', '#8e1e2b', '#cc3538', '#ff7854'], // vermilion roof
+    };
+
+    function drawVoxelShrine(cx, cy, yaw, gap) {
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const lx = -0.55, ly = -0.62, lz = 0.56;
+      const pts = [];
+      for (let z = 0; z < S_LAYERS; z++) {
+        const layer = slices[z];
+        pts.length = 0;
+        for (let y = 0; y < S_N; y++) {
+          for (let x = 0; x < S_N; x++) {
+            const m = layer[y * S_N + x];
+            if (!m) continue;
+            const rx = (x - mid) * cosY - (y - mid) * sinY;
+            const ry = (x - mid) * sinY + (y - mid) * cosY;
+            // Discrete 6-neighbor occupancy normal
+            const occ = (dx, dy, dz) => {
+              const nx = x + dx, ny = y + dy, nz = z + dz;
+              return (nz >= 0 && nz < S_LAYERS && nx >= 0 && nx < S_N && ny >= 0 && ny < S_N && slices[nz][ny * S_N + nx]) ? 1 : 0;
+            };
+            let nx = occ(-1, 0, 0) - occ(1, 0, 0);
+            let ny = occ(0, -1, 0) - occ(0, 1, 0);
+            let nz = occ(0, 0, -1) - occ(0, 0, 1) + 0.45;
+            const len = Math.hypot(nx, ny, nz) || 1;
+            nx /= len; ny /= len; nz /= len;
+            const rnx = nx * cosY - ny * sinY;
+            const rny = nx * sinY + ny * cosY;
+            const ndl = rnx * lx + rny * ly + nz * lz;
+            const stop = m === 3 ? (ndl > 0.1 ? 3 : 2) : ndl > 0.52 ? 3 : ndl > 0.14 ? 2 : ndl > -0.22 ? 1 : 0;
+            pts.push({ sx: Math.round(cx + rx), sy: Math.round(cy + ry * 0.52 - z * gap), depth: ry, col: MAT_RAMPS[m][stop] });
+          }
+        }
+        pts.sort((a, b) => a.depth - b.depth);
+        for (let i = 0; i < pts.length; i++) {
+          ctx.fillStyle = pts[i].col;
+          ctx.fillRect(pts[i].sx, pts[i].sy, 2, 2);
+        }
+      }
+    }
+
+    // 12 Hz integer color-cycling water palette (Mark Ferrari style)
+    const WATER_CYCLE = ['#174a70', '#1d6087', '#2b82a6', '#56b8cc', '#9ef0ec', '#2b82a6', '#1d6087', '#174a70'];
+    const cycleIndex = (start, ring, step) => ((((start | 0) + ring - (((step | 0) % ring) + ring) % ring) % ring) + ring) % ring;
+
+    const pointer = { x: 112, y: 120, active: false };
+    const blasts = [];
+    let spring = { x: 0, v: 0 };
+
+    function triggerBlast(x, y) {
+      blasts.push({ x, y, r: 4, strength: 1.4 });
+      spring.v += 18;
+    }
+
+    canvas.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - r.left) / r.width) * W;
+      pointer.y = ((e.clientY - r.top) / r.height) * H;
+      pointer.active = true;
+    });
+    canvas.addEventListener('pointerleave', () => { pointer.active = false; });
+    canvas.addEventListener('pointerdown', e => {
+      const r = canvas.getBoundingClientRect();
+      triggerBlast(((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H);
+    });
+
+    gapInput.addEventListener('input', () => {
+      sliceGap = parseFloat(gapInput.value);
+      gapVal.textContent = sliceGap.toFixed(2) + '×';
+    });
+    lightInput.addEventListener('input', () => {
+      lightGain = parseFloat(lightInput.value);
+      lightVal.textContent = lightGain.toFixed(1);
+    });
+    modeBtn.addEventListener('click', () => {
+      softMode = !softMode;
+      modeBtn.setAttribute('aria-pressed', String(softMode));
+      modeBtn.textContent = softMode ? 'Soft Firelight + Bayer' : 'Raw Additive White';
+    });
+    blastBtn.addEventListener('click', () => triggerBlast(192, 114));
+
+    function render(t) {
+      // 1. Twilight sky + stepped horizon hills
+      ctx.fillStyle = '#182138';
+      ctx.fillRect(0, 0, W, 64);
+      ctx.fillStyle = '#253152';
+      ctx.fillRect(0, 32, W, 32);
+      ctx.fillStyle = '#1c3b36';
+      ctx.fillRect(0, 62, W, H - 62);
+
+      // Stone terrace clearing under shrine
+      ctx.fillStyle = '#334056';
+      ctx.beginPath();
+      ctx.ellipse(192, 106, 26, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Strict water channel + 12 Hz Mark Ferrari color-cycled shimmer streaks
+      const step12 = reducedMotion ? 0 : Math.floor(t * 12);
+      for (let x = 0; x < W; x += 2) {
+        const cy = Math.round(streamCenterY(x));
+        ctx.fillStyle = '#103554';
+        ctx.fillRect(x, cy - 19, 2, 38);
+        const band = cycleIndex((x >> 2) + ((cy >> 2) & 3), WATER_CYCLE.length, step12);
+        ctx.fillStyle = WATER_CYCLE[band];
+        ctx.fillRect(x, cy - 14 + (band % 5) * 6, 2, 2);
+      }
+
+      // Active wind eyes (orbiting breeze + pointer rotor)
+      const eyes = [
+        { x: 192 + Math.cos(t * 0.7) * 98, y: 126 + Math.sin(t * 0.9) * 32, r: 44, strength: 0.95, spin: 1 },
+      ];
+      if (pointer.active) eyes.push({ x: pointer.x, y: pointer.y, r: 48, strength: 1.25, spin: -1 });
+
+      // 3. Water ripples strictly inside inWater(x, y)
+      for (let i = 0; i < eyes.length; i++) {
+        const e = eyes[i];
+        if (!inWater(e.x, e.y)) continue;
+        for (let ring = 0; ring < 3; ring++) {
+          const rad = ((t * 28 + ring * 11) % 34) + 4;
+          for (let a = 0; a < 24; a++) {
+            const ang = (a / 24) * Math.PI * 2;
+            const rx = Math.round(e.x + Math.cos(ang) * rad);
+            const ry = Math.round(e.y + Math.sin(ang) * rad * 0.55);
+            if (!inWater(rx, ry)) continue;
+            ctx.fillStyle = rad < 18 ? '#c7fcf5' : '#64d2d6';
+            ctx.fillRect(rx, ry, 2, 1);
+          }
+        }
+      }
+
+      // 4. Fixed-root grass meadow with 4x4 clustering + soft honey-gold firelight & Bayer dither
+      const shrineX = 192, shrineY = 98;
+      for (let i = 0; i < grass.length; i++) {
+        const g = grass[i];
+        sampleWindInto(WIND, g.x, g.y, t, eyes, blasts);
+        const bend = Math.max(-4, Math.min(4, Math.round(WIND.vx * 1.45)));
+        const tipX = g.x + bend;
+        const tipY = g.y - g.h + (WIND.inner > 0.35 ? 2 : 0);
+
+        // Root color stays dark emerald/teal
+        ctx.fillStyle = WIND.inner > 0.35 ? '#0d3138' : '#12463d';
+        ctx.fillRect(g.x, g.y - 2, 1, 2);
+
+        // Compute irradiance from shrine lantern + blasts
+        const dist = Math.hypot(g.x - shrineX, (g.y - shrineY) * 1.35);
+        let m = lightGain * Math.max(0, 1 - dist / 115) * 1.65;
+        for (let bi = 0; bi < blasts.length; bi++) {
+          const bd = Math.abs(Math.hypot(g.x - blasts[bi].x, (g.y - blasts[bi].y) * 1.35) - blasts[bi].r);
+          if (bd < 22) m += (1 - bd / 22) * blasts[bi].strength * 1.4;
+        }
+
+        let tipCol = g.cluster > 0.55 ? '#3da66c' : '#247550';
+        if (WIND.crest > 0.35) tipCol = '#e6d47a';
+        if (m > 0.04) {
+          if (softMode) {
+            const v = softLight(m);
+            const b = worldBayer(g.x, g.y);
+            if (v > 0.72 && v > b) tipCol = '#fff6c2';
+            else if (v > 0.25 && v > b * 0.85) tipCol = '#ffd870';
+          } else {
+            // Raw additive blowout demo
+            tipCol = m > 0.75 ? '#ffffff' : '#d8f0c8';
+          }
+        }
+        ctx.fillStyle = tipCol;
+        ctx.fillRect(tipX, tipY, 1, Math.max(2, g.h - 1));
+      }
+
+      // 5. Rotating 16-slice 2.5D voxel Lantern Shrine (with closed-form spring bounce)
+      const yaw = reducedMotion ? 0.55 : t * 0.55;
+      drawVoxelShrine(192, 106 - Math.round(spring.x * 2), yaw, sliceGap);
+    }
+
+    let prev = performance.now();
+    let elapsed = 0;
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - prev) / 1000));
+      prev = now;
+      if (!reducedMotion) {
+        elapsed += dt;
+        // Advance blasts
+        for (let i = blasts.length - 1; i >= 0; i--) {
+          blasts[i].r += dt * 115;
+          blasts[i].strength -= dt * 1.35;
+          if (blasts[i].strength <= 0.02) blasts.splice(i, 1);
+        }
+        // Closed-form damped spring step (f=7.5, z=0.36)
+        const w = Math.PI * 2 * 7.5, z = 0.36, a = z * w, wd = w * Math.sqrt(1 - z * z);
+        const e = Math.exp(-a * dt), c = Math.cos(wd * dt), s = Math.sin(wd * dt);
+        const y0 = spring.x, v0 = spring.v;
+        spring.x = e * (y0 * c + ((v0 + a * y0) / wd) * s);
+        spring.v = e * (v0 * c - ((a * v0 + w * w * y0) / wd) * s);
+      }
+      render(elapsed);
+      if (!reducedMotion) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

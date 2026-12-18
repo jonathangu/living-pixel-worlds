@@ -8,8 +8,9 @@ This repository is the public list of everything you can play, browse, inspect, 
 
 - [Playable browser games](#playable-browser-games) — full details & Boss Vault links in [GAMES.md](GAMES.md)
 - [Art galleries, sprite forge & manga](#art-galleries-sprite-forge--manga) — full exhibit guide in [ART_AND_GALLERIES.md](ART_AND_GALLERIES.md)
+- [Tips, tricks & war stories](#tips-tricks--runnable-examples) — complete playbook in [TIPS_AND_TRICKS.md](TIPS_AND_TRICKS.md) + standalone code in [`examples/`](examples/)
 - [Interactive pixel labs & handbooks](#interactive-pixel-labs--handbooks) — live canvas demos you can drag and tweak in the browser
-- [Visual & game-engine craft](#visual--game-engine-craft) — concrete rendering, animation, and audio notes in [CRAFT.md](CRAFT.md)
+- [Visual & game-engine craft](#visual--game-engine-craft) — architecture summary in [CRAFT.md](CRAFT.md)
 - [Open-source pixel art & game-dev resources](#open-source-pixel-art--game-dev-resources) — curated repos, talks, editors, and palette lists in [RESOURCES.md](RESOURCES.md)
 
 ---
@@ -55,6 +56,24 @@ All galleries work with zero JavaScript required (CSS radio filters and native f
 - **[Homepage Pixel Forge Pavilion](https://www.jonathangu.com/#pixel-forge-drawer)** — Compact 5-tab interactive sprite pavilion (`Bosses`, `Captains & Parts`, `Guardians`, `World & Spells`, `2.5D Stacks`) with direct links into each Boss Vault fight.
 
 See [ART_AND_GALLERIES.md](ART_AND_GALLERIES.md) for the complete catalog of every exhibit and sprite group.
+
+---
+
+## Tips, tricks & runnable examples
+
+Want to see *how* we actually make the art and games — including every formula, shader, pipeline trick, and bug we fixed along the way?
+
+- **[TIPS_AND_TRICKS.md](TIPS_AND_TRICKS.md)** — Our full field guide across 8 areas:
+  - **Pixel art & sprite pipelines:** Geometric medoid downsampling (zero invented colors), sub-pixel grid phase alignment + inner-45% median extraction, Oklab hue-shifted 32-bit palettes (`#161024` ink floor, zero pure black), `#FF00FF` border flood-fill, selective emissive bloom masks, 5× grayscale FX compression, and automated anti-slop atlas audits.
+  - **Pure-2D living worlds:** `384×216` integer canvas, 2.5D horizontal-slice voxel stacking, unified vector wind field + strict shoreline mask, `4×4 px` brightness clustering, soft-compressed honey-gold firelight `V = m / (1 + 0.68m)` + world-locked 4×4 Bayer dither, and 32° physical depth sorting.
+  - **WebGL2 pixel-art shaders:** Synthesized 3D dome + Sobel normal-mapped cel lighting on flat 2D sprites, foot-anchored volume-preserving GPU squash-and-stretch with analytical 2×2 pixel-art AA, bitwise Bayer 4×4 X-Ray foreground occlusion, 8-FPS stepped water, and iOS Safari-safe `pow(max(x, 0.0), y)`.
+  - **Animation, audio & game design:** 12 Hz integer Mark Ferrari color cycling, biped vs. quadruped gait physics & 5-beat attack arcs, zero-allocation closed-form damped springs, `"Silence Before the Drop"` WebAudio lowpass + sub-bass choreography, the 20-second comprehension rule, zero-JS CSS galleries, and our 12-item war-story ledger.
+- **[`examples/`](examples/)** — Standalone, zero-bundler code you can run or drop straight into your own projects:
+  - **[Pure-2D Living World Demo](examples/pure-2d-living-world/index.html)** — Single-file HTML5 Canvas 2D scene (`384×216`) with rotating 16-slice voxel shrine (live `1.00×` → `2.15×` slice-gap slider), unified wind field + water mask, Bayer honey-gold firelight toggle, and 12 Hz color cycling.
+  - **[Pixel Forge V2 Reference Script](examples/pixel-forge/pixel_forge_minimal.py)** — Standalone Pillow script implementing sub-pixel grid lock, Oklab palette mapping, magenta flood-fill, selective emissive mask extraction, and anti-slop audit (`--self-test`).
+  - **[Game Feel Math Kit](examples/math/game_feel_kit.mjs)** — Zero-dependency ES module (Node 22 + browser) with closed-form springs, `softLight`, `worldBayer`, `cycleIndex`, `strideArc`, and `geometricMedoid`.
+  - **[WebGL2 Pixel-Art Shader Recipes](examples/shaders/pixel_art_tricks.glsl)** — Copy-paste GLSL ES 3.00 functions for X-Ray cutouts, foot squash + pixel AA, dome + Sobel cel shading, and 8-FPS water glints.
+  - **[Silence Before the Drop Audio Helper](examples/audio/silence_before_the_drop.mjs)** — Standalone WebAudio lowpass sweep, sub-bass drop, voice cap, and haptic helper.
 
 ---
 
