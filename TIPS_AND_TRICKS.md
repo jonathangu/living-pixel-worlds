@@ -201,49 +201,113 @@ In an action RPG with chains and explosions, uncapped audio distorts and stalls 
 ### 6.1 The 20-second comprehension test (delete until it clicks)
 Our first tea-house prototype failed because frame 1 threw 6 competing guest cards, bidirectional gift math (`1 -1 +1`), 9 stamp pips, and a 2-modal pour flow at the player. Deleting all of it and rebuilding **Jade Gold Valley** around 3 plain rules (tap a glowing plot → preview live golden adjacency synergy badges before spending gold → expand across 2 bridges) made first-time players understand the entire game in 20 seconds.
 
-### 6.2 One tactile button instead of five HUD widgets
-Instead of stacking extra cooldown meters, notification bars, and toolbars on a phone screen:
-- Delete bottom notification banners completely.
-- Reuse **one** Action button cleanly across every phase of a summon: breathing elemental halo (ready) → spring recoil + shockwave ring (pressed) → live draining CSS conic-gradient countdown (`--c`) → `CMD! STRIKE` prompt (mid-stay) → white-gold `FINALE! APEX!` beacon (final 32% overdrive window).
-- Replace opaque dark-navy floating text boxes with borderless drop-shadow pixel text so the world breathes.
+### 6.2 Two-Thumb Discipline (cut buttons until every tap matters)
+Instead of stacking three competing right-hand buttons (`SLASH`, `ACT`, `RIDE`), cooldown bars, and bottom banners onto a phone screen:
+- Collapse the entire game into **two thumbs**: left thumb moves while family spells auto-cast and evolve, and one elevated golden right-thumb **`SLASH`** button (`Space` on desktop) handles every reactive skill moment.
+- Place the mobile `SLASH` button along the natural iPhone Pro Max thumb arc (`~142 px` above the bottom edge, nudged slightly inward toward center) rather than buried in the bottom-right corner.
+- Keep traversal vehicles (Act II River Jet-Skiff, Act III Star-Runner, Act VI Family Star-Ship) as **seamless scripted chapter rides** — zero hop-on/hop-off modal button clutter.
+- Enforce **strictly 1 Landmark Treasure Chest per Act** rendered in one consistent sculpted sprite style, and make side encounters (Ambush Braziers, Overlook Star Relics, Sanctuary Springs) visually unmistakable so the player never mistakes a side skirmish for a treasure upgrade.
 
 ### 6.3 Boss fights that stay readable and physical
-- **Never repeat the previous opener:** Each boss rolls from 3 distinct-shape signature moves (line, ring, leap/cone) and injects biome-matched tactical toys on Phase 2.
+- **Never repeat the previous opener:** Each boss rolls from 3 distinct-shape signature moves (line, ring, leap/cone) and transforms the arena with a unique **Battlefield Twist** (`Tidal Surge`, `Coral Reef`, `Abyssal Tentacle`, `Marsh Beacon`, `Molten Pillar`, `Lunar Mirror`, `Crown Obelisk`, `Star Anchor`).
+- **Expanded arenas + 4× one-way tactical cover:** Give boss rings generous room (`445–520 px`) and 4 biome-matched solid cover bulwarks that block enemy projectiles while letting player shots sail cleanly over.
 - **Kill-frame telegraph cleanup:** Check `telegraphOwnerLive()` in both simulation and view so red danger circles vanish on the exact frame a foe dies.
 - **Physical breakable boss parts:** Give every boss a glowing breakable crest that snaps off into a spinning physics trophy, ricochets off arena rims, bowls through nearby adds, and stays permanently on the arena floor.
 - **Frame-0 VFX visibility:** Never gate staggered impact columns with `if (lf <= 0) return;` — clamp `lf = Math.max(0.03, localF)` when `localF >= 0` so frame 0 is never invisible.
 
 ### 6.4 Zero-JS galleries & zero-storage state handoff
 - Build full filterable art galleries with `<input type="radio">` + CSS `:checked ~` selectors so galleries work instantaneously even with JavaScript turned off.
-- Hand off live state from homepage micro-games into full standalone games via compact URL query parameters (`?town=<base64url>`, `?vault=reefback&guardian=phoenix&preset=inferno`) — zero cookies, zero `localStorage`, and instant shareable links!
+- Hand off live state from homepage micro-games into full standalone games via compact URL query parameters (`?town=<base64url>`, `?vault=reefback&preset=inferno&hard=1`, `?whitebox=1`) — zero cookies, zero `localStorage`, and instant shareable links!
 
 ---
 
 ## 7. Zero-bundler site & verification guardrails
 
 ### 7.1 Zero-conflict `<script type="importmap">` cache stamping
-Putting `?v=hash` on imports inside 80 `.js` files causes endless merge conflicts. Instead, compute one 10-character SHA-256 hash over all JS/CSS/HTML/art files and write a **single** `<script type="importmap">` + `<link rel="modulepreload">` block into `index.html`. Source `.js` files stay 100% free of `?v=` strings, and mobile Safari never serves stale ES modules.
+Putting `?v=hash` on imports inside 80 `.js` files causes endless merge conflicts. Instead, compute one 10-character SHA-256 hash over all JS/CSS/HTML/art/WASM files and write a **single** `<script type="importmap">` + `<link rel="modulepreload">` block into `index.html`. Source `.js` files stay 100% free of `?v=` strings, and mobile Safari never serves stale ES modules.
 
 ### 7.2 Deterministic `game/` firewall
 Keep every game's simulation folder (`game/`) strictly pure:
 - Zero `Math.random` (use seeded PRNGs), zero `Date.now` / `performance.now`, zero DOM globals, zero timers, and zero imports from `view/` or `page/`.
-- Result: you can run full 6-act campaign bots, puzzle solvers, and boss balance tests headlessly in Node at **1,000× real-time** in seconds.
+- Result: you can run full 6-act campaign bots, 20-module Rust/WASM parity checks, multi-seed HD-2D clearance auditors, and boss balance tests headlessly in Node at **1,000× real-time** in seconds.
 
 ### 7.3 Executable checks beat 100 KB of prose docs
 Prose guidelines drift; executable lint and test rules hold forever:
 - Static lint enforces pure `game/`, single `requestAnimationFrame` loop per page, 800-line module cap, iOS-safe GLSL `pow(max(...))`, zero broken relative imports, and prose hygiene.
-- Real-browser Playwright suites verify phone (`390×844`) through 4K viewports, zero console/4xx errors, zero third-party hosts, `>= 44 px` touch targets, JS-off, WebGL-off, storage-denied, and `prefers-reduced-motion`.
-- **Always visually inspect real screenshots** at phone and desktop sizes (using `?gl&full` so headless browsers don't silently drop to 2D fallback) before merging — automated tests catch crashes and overflows, not bloom blowouts or awkward framing.
+- Real-browser Playwright WebKit + Chromium suites verify iPhone (`440×956` @ 3× AppleWebKit) through 4K viewports, zero console/4xx errors, zero third-party hosts, `>= 44 px` touch targets, JS-off, WebGL-off, storage-denied, and `prefers-reduced-motion`.
+- **Always visually inspect real screenshots** at phone and desktop sizes (using `?gl&full` so headless browsers don't silently drop to 2D fallback) before merging — automated tests catch crashes and overflows, not palm trees growing through lighthouses or duplicate chests side-by-side.
 
 ---
 
-## 8. War-story ledger: real bugs & permanent fixes
+## 8. Multi-Height HD-2D World Engine & `?whitebox=1` Clearance Gate
+
+Standalone runnable reference in [`examples/math/hd2d_surface_height.mjs`](examples/math/hd2d_surface_height.mjs).
+
+### 8.1 Solving the "AI always builds a straight corridor" trap
+Procedural top-down maps collapse into boring single-lane dirt strips unless elevation and loops are first-class structural data before art is placed:
+- **Elevation hysteresis (`surfaceHeightAt(world, x, y, prevH)`):** Keep walk-over and walk-under bridges cleanly separated using the actor's previous height `prevH`. Walking north along the lower road (`prevH <= baseH + 0.55`) stays cleanly *underneath* the bridge deck (with Bayer 4×4 X-Ray fade over the hero); climbing an east/west stair ramp linearly interpolates `hLo → hHi` and locks the actor *onto* `deckH`.
+- **Solid tunnel walls + elevated overlooks + one-way hops:** Flank every tunnel (Sea-Cave, Cypress Root, Ember Mine, Frozen Waterfall, Citadel Crypt, Nebula Conduit) with solid masonry/rock rectangles so actors never clip sideways, exit onto an elevated overlook with a floating Star Relic, and offer a one-way cliff drop back onto the main road.
+- **Warm-vs-cool HD-2D zone lighting:** Anchor warm lantern pools at bridgeheads and overlooks against cool shaded light inside underpasses and tunnels so elevation reads at a glance.
+
+### 8.2 Walkable `?whitebox=1` `[B]` inspector & automated BFS clearance auditor
+Before trusting any procedural geometry change, inspect it in orthographic white-box mode (`?whitebox=1` or press `B`) showing decks, ramps, tunnel walls, shortcuts, and exclusion zones, and run a multi-seed BFS grid validator in CI (`check-world.mjs`) proving every act's main road, overpass, tunnel, overlook, kick-down plank, ice-chute basin, and star-ring loop stays 100% connected with zero overlaps against chests or boss arenas.
+
+---
+
+## 9. 20-Module `#![no_std]` Rust/WASM Zero-GC Compute Core
+
+### 9.1 Static `.bss` scratch buffers & zero-allocator WASM (`109.4 KB`)
+Compiling 20 simulation, physics, audio PCM, particle, and world-deck kernels into `wasm32-unknown-unknown` with `#![no_std]` and **zero heap allocator**:
+- Eliminate `wasm-bindgen` glue bloat by exporting flat C ABI functions operating on fixed static `.bss` scratch buffers exposed via `memory.buffer` `Float32Array` / `Int32Array` views.
+- Keep total binary weight tiny (`109.4 KB` for 20 modules, `core_version = 400`) with zero GC pauses on mobile Safari.
+- Maintain a **bit-exact JS fallback** for every module and run a single automated parity test asserting exact numeric agreement (and `< 3e-8` float epsilon on continuous procedural WebAudio PCM buffers) across all 20 modules.
+
+### 9.2 Why `<link rel="preload" as="fetch">` hurts iOS Safari (254 ms → 19 ms fix!)
+On Apple WebKit, `<link rel="preload" href="core.wasm" as="fetch" crossorigin>` fails to match `fetch('core.wasm')` in `CachedResourceLoader` — causing WebKit to **download the WASM binary twice** and log an unused-preload warning!
+- **Fix:** Emit a 1-line inline head prefetch right in `<head>`:
+  ```html
+  <script>if(typeof WebAssembly==='object'&&typeof fetch==='function')window.__lsWasm=fetch('wasm/star_core.wasm?v=...');</script>
+  ```
+- Consume `const resp = await (window.__lsWasm || fetch(url)); window.__lsWasm = null;` inside `wasm-boot.js`.
+- **Measured result on AppleWebKit:** Exact `1` HTTP request (zero double-download), `0` console warnings, and WASM boot dropped from **`254 ms` → `19 ms`**!
+
+---
+
+## 10. Two-Thumb Sekiro Reactive Parry & Two-Color Threat Grammar
+
+Standalone runnable reference + `mash_bot` vs `parry_bot` test in [`examples/math/reactive_parry_fsm.mjs`](examples/math/reactive_parry_fsm.mjs).
+
+### 10.1 Making single-button parry deep without letting players mash to victory
+- **Two-color threat phases:** Every enemy attack winds up in reserved **Crimson (`#ff3b5c`)**, then flashes a crisp **Gold Parry Glint (`#ffd86b`)** during the final `0.32s` counter window. Unparryable heavy moves remain **Crimson** right through impact — instantly communicating *"dodge or duck behind cover, don't parry!"*
+- **Zero-cooldown parry refund + 3-chain escalation:** Pressing `SLASH` inside a Gold Glint (or near a deflectable projectile) triggers a **`0.00s` instant cooldown refund**, homes deflected shots straight back at the shooter, escalates a `1× → 2× → 3-Chain Star Counter`, and deals heavy boss stagger.
+- **Anti-mash recovery escalation:** Pressing `SLASH` blindly on empty air steps up `whiffStreak` (`0.42s → 0.85s → 1.35s` recovery and trimmed grace frames) until the player pauses `0.90s` or lands a real parry. Verify every tuning change with automated `mash_bot` vs `parry_bot` stress runs!
+
+---
+
+## 11. Encounter Pacing, Mobile Payload Diet & Adaptive DPR
+
+- **18 Hand-Authored Signature Encounter Rooms (3 per Act):** Pair readable pack roles (`Anchor + Shieldbearer + Disruptor + Flanking Archer`) with environmental toys (Powder Kegs, Swamp-Gas Vents, Gravity Boulders, Glacier Prisms, Citadel Lanterns, Star-Rings) and tune late-act enemy survival (`SMALL_LASTS`) so mobs live long enough to actually fire telegraphed moves you can parry!
+- **32% Mobile Payload Diet (`52.3 MB → ~36 MB`):**
+  - Re-encode background music tracks to `64 kbps` stereo 44.1 kHz AAC-LC with `+faststart` (`-33%` size with zero perceptible loss on phone speakers).
+  - Resize full-screen manga/cut-in WebP plates to native display caps (`960×540` wide, `576×1024` tall, WebP q=78) and delete unreferenced dead plates (`-37%` size).
+  - Convert remaining PNG backdrops to lossless WebP (`-10%`) and enforce WebP-only atlas links via CI guard.
+- **Adaptive Mobile WebGL2 DPR:** Track rolling frame time in the WebGL2 stage; after 60 sustained slow frames (`> 26 ms`), step DPR smoothly from `2.0 → 1.5` to lock 60 FPS on thermal-throttled phones (skip under `?test` for deterministic screenshots).
+
+---
+
+## 12. War-story ledger: real bugs & permanent fixes
 
 | Bug We Hit | Root Cause | Permanent Fix |
 | --- | --- | --- |
+| **Safari double-fetched WASM + logged preload warning (254 ms boot)** | WebKit `<link rel="preload" as="fetch" crossorigin>` failed to match `fetch()` in `CachedResourceLoader` | Replaced with 1-line `<head>` `window.__lsWasm = fetch(...)` promise consumed by `wasm-boot.js` (`1` request, `0` warnings, `19 ms` boot) |
+| **Two mismatched Treasure Chests touching side by side** | Three systems (`map.chests`, Spatial Fork `risky`, and Overlook `wp.caches`) all drew chests, and fallback placement ignored chest clearance | Enforced strictly 1 sculpted `hd-prop-chest-2f` Landmark Chest per Act; turned Ambush Coves into crimson-gold Braziers and Overlook Caches into floating Star Relics + CI guard |
+| **Palm tree growing straight through the Act I Lighthouse** | Gate landmarks (`prop-lighthouse`) were appended *after* ecological grove generation without pruning overlapping foliage | Added `placeGateLandmark()` pruning any existing props within `2.65` world units before placing Mid-Boss/Summit landmarks |
+| **Render budget spiked past 600 items when parry glint fired** | `nameItems()` clobbered `.of = 'text'` → `'name'` on all 107 pixel-font glyph boxes of `"PARRY GLINT!"` | Set `bg.of = 'name'` only on the pill background while preserving `.of = 'text'` on glyph items |
+| **Players could mash `SLASH` nonstop for near-invulnerability** | Fixed short dash cooldown + generous i-frames rewarded blind button spam over reading telegraphs | Added escalating whiff recovery (`0.42s → 0.85s → 1.35s`) + `0.00s` instant refund on Gold-Glint parries, verified by `mash_bot` vs `parry_bot` |
+| **Gallery manga plates stretched vertically on Safari** | `.px-plate-wrap img` had `aspect-ratio: 16/9` without `height: auto` while inheriting intrinsic height attributes | Added explicit `height: auto; aspect-ratio: 16 / 9; object-fit: cover;` |
 | **Neon speckled voxels on hovering ship** | Interleaved `vec4` pos + `vec3` color in `InstancedInterleavedBuffer` scrambled RGB floats | Bind separate `THREE.InstancedBufferAttribute` buffers |
 | **Glowing white blob sprites & pools** | Pixel albedo `> 0.85` + double-mixed foam crossed bloom threshold `1.28` | Keep albedo `<= 0.72` RGB, dark-ink under-slice (`#0d1526`), `depthWrite: true` on opaque slices |
-| **Additive white-out during Guardian Unison** | 10+ overlapping `AdditiveBlending` beams/rings clipped RGB past `(1, 1, 1)` into featureless white soup | Dark-Backing Contrast Sandwich (`NormalBlending` ink pass under `AdditiveBlending`), clamped HDR (`1.75–2.08`), and GLSL `softKnee()` |
+| **Additive white-out during multi-beam overlaps** | 10+ overlapping `AdditiveBlending` beams/rings clipped RGB past `(1, 1, 1)` into featureless white soup | Dark-Backing Contrast Sandwich (`NormalBlending` ink pass under `AdditiveBlending`), clamped HDR (`1.75–2.08`), and GLSL `softKnee()` |
 | **Entire terrain & lit sprites turned pitch black** | One `NaN` coordinate in `frame.lights` poisoned `post.lightPos` and `sprites.lights` across all lit pixels | Guard `light()` and beam/sweep endpoints with `Number.isFinite` before GPU upload |
 | **Enemy shots lost against bright Act IV snow** | Friendly and enemy spells shared hues and lacked dark edge separation over white snow | Dedicated post-sprite foreground pass (`vfx-front.js`) drawing dark contrast rings + crimson/magenta white-hot diamond cores |
 | **Black pixels on iPhone Safari** | GLSL `pow(x, y)` on slightly negative `x` after grading | Lint rule banning `pow(` without `max(` or `abs(` |
@@ -254,5 +318,4 @@ Prose guidelines drift; executable lint and test rules hold forever:
 | **Sprint lean leaking onto rocks** | Recycled pooled display-list objects kept stale `sway`/`stiff` | Zero every optional field inside `put()` on allocation |
 | **Polka-dot artificial grass** | Uniform cell scatter with constant blade height | Modulate survival + height with 2-octave world noise + `4×4 px` brightness clusters + road/water masks |
 | **Blurry pixel art with pink/blue holes** | Bilinear downsampling + blue-sky chroma key | `#FF00FF` border flood-fill + sub-pixel grid phase alignment + center-45% median / 4×4 geometric medoid |
-| **Blurry pixel canvas on scroll** | Permanent `will-change: transform` promoted canvas layer in Chromium | Apply `translate3d()` only while peeling; clear `style.transform = ''` when resting |
-| **Crashes in private browsing** | Top-level `localStorage` read threw `SecurityError` before paint | Wrap every storage access in `try/catch`; pass cross-page micro-game state via URL params |
+| **Blurry pixel canvas on scroll & private-browsing crashes** | Permanent `will-change: transform` + unguarded top-level `localStorage` reads | Apply `translate3d()` only while peeling (`style.transform = ''` at rest); wrap storage in `try/catch` and pass micro-game state via URL params |

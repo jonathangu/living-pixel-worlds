@@ -8,17 +8,17 @@ Every gallery page works with zero JavaScript required — filters run on CSS ra
 
 **Browse:** [https://www.jonathangu.com/last-star/gallery/](https://www.jonathangu.com/last-star/gallery/)
 
-### Exhibit A — From Plate to Pixel: The Five Guardians
+### Exhibit A — From Plate to Pixel: 4-Frame Sculpted Rides, Boss Gauntlet & Frigate
 **Direct link:** [https://www.jonathangu.com/last-star/gallery/#plate-to-pixel](https://www.jonathangu.com/last-star/gallery/#plate-to-pixel)
 
-Side-by-side pairings of the painted key plates and their forged pixel-art sprite sheets for all five Guardians:
-1. **Star Lion**
-2. **Fire Phoenix**
-3. **Ice Whale**
-4. **Earth Titan**
-5. **Storm Drake**
+Side-by-side pairings of 16:9 manga key plates and live 4-frame 32-bit pixel-art sheets with hue-shifted outlines, strict binary alpha, and paired emissive masks:
+1. **Family Star-Ship** (`88×88 · 4f` — Act VI space flight)
+2. **River Jet-Skiff** (`72×72 · 4f` — Act II marsh rapids)
+3. **Star-Runner Mount** (`64×64 · 4f` — Act III canyon gallop)
+4. **Eclipse Astral Gauntlet** (`96×96 · 4f` — Act VI boss limb)
+5. **Void Star-Frigate** (`64×64 · 4f` — Act VI space enemy flagship)
 
-### Exhibit B — Pixel Forge V2: 12 Animated HD Bosses, 160 Page 7 Assets & 26 2.5D Monuments
+### Exhibit B — Pixel Forge V2: 12 Animated HD Bosses, 8 Battlefield Twists, 94 World Assets & 26 2.5D Monuments
 **Direct link:** [https://www.jonathangu.com/last-star/gallery/#pixel-forge](https://www.jonathangu.com/last-star/gallery/#pixel-forge)
 
 Everything forged through the deterministic 32-bit Oklab Pixel Forge V2 pipeline (zero pure black, strict binary alpha, paired emissive bloom masks):
@@ -26,16 +26,12 @@ Everything forged through the deterministic 32-bit Oklab Pixel Forge V2 pipeline
 - **12 Animated 4-Frame 128×128 HD Bosses** (each linked directly to its Boss Vault fight):
   - *Summit Bosses:* Crab King of Sunlit Shore, Lotus Marsh Kraken, Ember Canyon Colossus, Aurora Peak Jackal, Obsidian Citadel Lord, The Eclipse Sovereign.
   - *Mid-Bosses:* Captain Reefback, Bog-Lantern Toad King, Scorchwing Wyvern, Glacier Rift Wyrm, Magma Forge Guardian, Star Devourer.
+- **8 Sculpted Boss Battlefield Twists:** Tidal Surge Wave, Coral Reef Spikes, Abyssal Tentacle, Marsh Beacon, Molten Pillar, Lunar Mirror, Crown Obelisk, and Star Anchor.
+- **5 Animated 4-Frame PoE2 World Constructs (`guardians.webp`):** Flame Wall, Ice Prism, Storm Rod, Magma Fissure, and Toxic Spore Pod.
+- **5 One-Way Biome Cover Bulwarks + Sculpted Interactables:** Driftwood, Marsh, Canyon, Glacier, and Citadel cover walls, plus Rescue Cage, Landmark Treasure Chest (`2f`), Burning-Fuse Powder Keg (`4f`), and Obsidian Wraith (`4f`).
 - **8 Animated 2-Frame Signature Enemy Archetypes:** War-Tortoise Mount (`72 px`), Lancer Imp-Knight (`48 px`), Boulder-Tosser Brute (`64 px`), War-Banner Captain (`56 px`), Sand-Maw Burrower (`56 px`), Storm Raptor (`56 px`), Void Weaver (`56 px`), and Foliage Panther (`56 px`).
-- **160 Unified Page 7 Assets (132 KB lossless WebP):**
-  - 12 hero biome trees
-  - 24 destructible props
-  - 8 two-frame signature enemies & 22 unified biome monsters
-  - 8 core HD spells & 26 hero spell / merge evolutions across all 8 deliveries
-  - 22 interactive world-spell constructs & triggers (Flame Wall, Ice Crystal, Storm Rod, Magma Fissure, Toxic Spore Pod, Star Spell Totem, Quake Totem, Sanctuary Lotus, Cascade Crest, Chrono Hourglass, Ailment Shatter, Trigger Sigil, Herald Crown, Sniper Mark, Elemental Overload, Star Aegis Dome, Guardian Bond, Merged Catalyst, Ball Lightning, Cryo Frost Bomb, Hexbloom Curse, Astral Star Pike)
-  - 16 forged Guardian Art FX & elemental wreaths
-  - 6 biome cover walls, 2 battle towers, 2 ambush props, 4 persistent remnants, and 6 combat VFX
-- **26 Voxel-Baked 2.5D Sprite-Stacked Monuments:** Lighthouses, Guardian Altars, five elemental shrines, hinged treasure chests, bobbing rowboats, spinning windmills, campfires, arena pillars, torii gates, the Act VI Eclipse Orrery, and 6 destructible cover walls and ambush gates.
+- **94 Unified Page 7 Assets (`hd-world.webp`, `992×592` lossless WebP):** Biome trees, destructible props, signature enemies, 18 core & evolved HD spells, 8 Boss Battlefield Twists, cover walls, persistent remnants, and combat VFX.
+- **26 Voxel-Baked 2.5D Sprite-Stacked Monuments (`stacks.webp`):** Lighthouses, elemental shrines, bobbing rowboats, spinning windmills, campfires, arena pillars, torii gates, the Act VI Eclipse Orrery, and 6 destructible cover walls and ambush gates.
 
 ### Exhibit C — 6 HD Pack Boss Captains & 8 Physical Breakable Boss Part Trophies
 **Direct link:** [https://www.jonathangu.com/last-star/gallery/#captains-parts](https://www.jonathangu.com/last-star/gallery/#captains-parts)
@@ -52,7 +48,7 @@ Everything forged through the deterministic 32-bit Oklab Pixel Forge V2 pipeline
 ### Exhibit D — Top 50 Curated Artworks
 **Direct link:** [https://www.jonathangu.com/last-star/gallery/#gallery-50](https://www.jonathangu.com/last-star/gallery/#gallery-50)
 
-50 curated artworks across Last Star with zero-JS category filters (`All`, `Guardians`, `Duos`, `Counters`, `Samurai`, `Bosses`, `Worlds`) and native lightboxes.
+50 curated artworks across Last Star with zero-JS category filters and native full-size lightboxes.
 
 ---
 
@@ -71,9 +67,9 @@ When a major attack lands in Last Star, the screen freezes for a moment to flash
 A compact 5-tab zero-JS CSS pavilion embedded on the front page:
 - **Bosses (12)** — Animated sprites linked straight to each Boss Vault battle
 - **Captains & Parts (14)** — All 6 Pack Boss Captains and 8 Breakable Boss Part trophies
-- **Guardians (5)** — The five Guardian sprites
-- **World & Spells (88)** — Highlighted biome monsters, constructs, and spell sprites
-- **2.5D Stacks (20)** — Rotating 2.5D sprite-stacked landmarks
+- **Rides & Twists (13)** — 5 live 4-frame sculpted loops (Family Star-Ship, River Jet-Skiff, Star-Runner, Storm Rod, Flame Wall) plus all 8 Boss Battlefield Twist chips
+- **World & Spells (94)** — Highlighted biome cover, interactables, and spell sprites
+- **2.5D Stacks (26)** — Rotating 2.5D sprite-stacked landmarks
 
 ---
 
